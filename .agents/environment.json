@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; CLEAN_TRACKED=0; if git diff --quiet -- analysis_options.yaml pubspec.lock 2>/dev/null; then CLEAN_TRACKED=1; fi; flutter pub get; if [ \"$CLEAN_TRACKED\" -eq 1 ]; then git checkout -- analysis_options.yaml pubspec.lock 2>/dev/null || true; fi"
+}
